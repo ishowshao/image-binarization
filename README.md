@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# 图片二值化工具
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个基于 React + TypeScript + Vite 开发的图片二值化处理工具，专为试卷处理场景优化。
 
-Currently, two official plugins are available:
+## 功能特点
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🖼️ 图片处理
+- **图片上传**：支持 JPG 和 PNG 格式的图片上传
+- **二值化处理**：将彩色或灰度图片转换为纯黑白二值图像
+- **实时预览**：处理前后图片对比预览，方便查看效果
 
-## React Compiler
+### 🎛️ 参数调节
+- **阈值调整**：支持 0-255 范围的阈值调节
+- **实时处理**：调整阈值后立即查看效果
+- **智能默认值**：针对试卷场景预设了更严格的阈值（默认 100）
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 💾 结果导出
+- **一键下载**：处理完成后可直接下载二值化后的图片
+- **PNG 格式**：输出为 PNG 格式，保证图片质量
 
-## Expanding the ESLint configuration
+### 🎯 应用场景
+- **试卷扫描**：将扫描的试卷图片转换为纯黑白，便于打印和存档
+- **文档处理**：处理文档图片，去除背景干扰
+- **图像优化**：将图片转换为纯黑白，减少文件大小
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 技术实现
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- 使用 Canvas API 进行图像处理
+- 采用加权灰度转换算法（0.299R + 0.587G + 0.114B）
+- 基于阈值的二值化算法，将灰度值转换为纯黑（0）或纯白（255）
+- 纯前端实现，无需后端服务器，保护隐私
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 使用方法
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. **选择图片**：点击"选择图片"按钮，选择要处理的 JPG 或 PNG 图片
+2. **调整阈值**：使用滑块调整阈值（值越小，保留的黑色越多）
+3. **开始处理**：点击"开始二值化"按钮进行处理
+4. **下载结果**：处理完成后点击"下载图片"保存结果
+
+## 技术栈
+
+- **React 19** - UI 框架
+- **TypeScript** - 类型安全
+- **Vite** - 构建工具
+- **Canvas API** - 图像处理
+
+## 开发
+
+```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+
+# 构建生产版本
+npm run build
+
+# 预览生产构建
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 注意事项
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- 本工具专为试卷处理优化，默认阈值设置较为严格
+- 处理大尺寸图片时可能需要一些时间
+- 所有处理均在浏览器本地完成，不会上传到服务器
